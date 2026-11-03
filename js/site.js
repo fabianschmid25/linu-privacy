@@ -53,11 +53,18 @@ const text = {
     home: {
       eyebrow: "A quieter place for what matters",
       title: "Memories, kept close.",
-      lead: "linu is a private space for family photos, videos, and a shared timeline.",
-      privacy: "Privacy policy →",
-      terms: "Terms of use →",
-      imprint: "Legal notice →",
-      deleteAccount: "Delete account →",
+      lead: "linu is your private family album and timeline — photos, videos, and moments for the people who belong there. No public feed. No ads.",
+      getOn: "Get it on",
+      playStore: "Google Play",
+      comingSoon: "Coming soon",
+      appStore: "App Store",
+      pillarPrivate: "Private circles only",
+      pillarTimeline: "A living timeline",
+      pillarTogether: "Invite family & friends",
+      privacy: "Privacy",
+      terms: "Terms",
+      imprint: "Imprint",
+      deleteAccount: "Delete account",
       footer: "Private by design.",
     },
     deleteAccount: {
@@ -235,12 +242,19 @@ const text = {
     home: {
       eyebrow: "Ein ruhiger Ort für das, was zählt",
       title: "Erinnerungen, behutsam bewahrt.",
-      lead: "linu ist ein privater Ort für Familienfotos, Videos und eine gemeinsame Timeline.",
-      privacy: "Datenschutzerklärung →",
-      terms: "Nutzungsbedingungen →",
-      imprint: "Impressum →",
-      deleteAccount: "Konto löschen →",
-      footer: "Privat entwickelt.",
+      lead: "linu ist dein privates Familienalbum und deine Timeline — Fotos, Videos und Momente für die Menschen, die dazugehören. Kein öffentlicher Feed. Keine Werbung.",
+      getOn: "Jetzt bei",
+      playStore: "Google Play",
+      comingSoon: "Demnächst",
+      appStore: "App Store",
+      pillarPrivate: "Nur private Kreise",
+      pillarTimeline: "Eine lebendige Timeline",
+      pillarTogether: "Familie & Freunde einladen",
+      privacy: "Datenschutz",
+      terms: "Nutzungsbedingungen",
+      imprint: "Impressum",
+      deleteAccount: "Konto löschen",
+      footer: "Privat von Grund auf.",
     },
     deleteAccount: {
       title: "linu-Konto löschen",
@@ -417,11 +431,18 @@ const text = {
     home: {
       eyebrow: "Un lugar tranquilo para lo que importa",
       title: "Recuerdos, guardados cerca.",
-      lead: "linu es un espacio privado para fotos, vídeos y una línea de tiempo familiar.",
-      privacy: "Política de privacidad →",
-      terms: "Condiciones de uso →",
-      imprint: "Aviso legal →",
-      deleteAccount: "Borrar cuenta →",
+      lead: "linu es tu álbum familiar privado y tu timeline — fotos, vídeos y momentos para quienes pertenecen ahí. Sin feed público. Sin anuncios.",
+      getOn: "Consíguelo en",
+      playStore: "Google Play",
+      comingSoon: "Próximamente",
+      appStore: "App Store",
+      pillarPrivate: "Solo círculos privados",
+      pillarTimeline: "Una timeline viva",
+      pillarTogether: "Invita a familia y amigos",
+      privacy: "Privacidad",
+      terms: "Condiciones",
+      imprint: "Aviso legal",
+      deleteAccount: "Borrar cuenta",
       footer: "Privacidad desde el diseño.",
     },
     deleteAccount: {
@@ -616,7 +637,9 @@ function render() {
     button.classList.toggle("active", button.dataset.lang === lang);
     button.addEventListener("click", () => {
       localStorage.setItem("linu-lang", button.dataset.lang);
-      location.href = `${location.pathname}?lang=${button.dataset.lang}`;
+      const next = new URL(location.href);
+      next.searchParams.set("lang", button.dataset.lang);
+      location.href = `${next.pathname}?${next.searchParams.toString()}`;
     });
   });
   document.querySelectorAll("[data-i18n]").forEach((node) => {

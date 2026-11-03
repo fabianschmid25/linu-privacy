@@ -29,6 +29,24 @@ https://littlelinu.com/imprint.html?lang=en
 https://littlelinu.com/delete-account.html
 ```
 
+## Social store redirects
+
+Share these in TikTok / Instagram / YouTube bios or posts:
+
+```text
+https://littlelinu.com/go/tiktok/
+https://littlelinu.com/go/instagram/
+https://littlelinu.com/go/youtube/
+```
+
+Behaviour (`js/store.js`):
+
+- **Android** → Google Play (`app.linu`) with UTM (`utm_source=tiktok|instagram|youtube`, `utm_medium=social`, `utm_campaign=linu_store`)
+- **iOS** → App Store when `IOS_APP_STORE_ID` is set in `js/store.js` (campaign `ct=…`); until then → landing
+- **Other / desktop** → `index.html?src=…` with both store buttons (same UTM / campaign params on clicks)
+
+No website analytics cookies — attribution is via store campaign parameters (Play Console / App Store Connect). Set the Apple id in `js/store.js` when iOS is live (keep in sync with the app `IOS_APP_STORE_ID`).
+
 Use the privacy URL in Google Play Console and App Store Connect. Use
 `https://littlelinu.com/delete-account.html` as the account-deletion web
 resource in Play Console Data safety. Keep the repository public so store

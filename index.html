@@ -3,35 +3,80 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="linu keeps family memories private, calm, and close.">
+    <meta name="description" content="linu — a private family album and timeline for the people who matter.">
     <title>linu — memories, kept close</title>
     <link rel="stylesheet" href="css/site.css">
   </head>
   <body data-page="home">
+    <div class="atmosphere" aria-hidden="true"></div>
     <main class="shell landing">
       <nav class="nav" aria-label="Main navigation">
         <a class="wordmark" href="index.html">linu</a>
         <div class="language" role="group" aria-label="Language">
-          <button data-lang="en">English</button>
-          <button data-lang="de">Deutsch</button>
-          <button data-lang="es">Español</button>
+          <button type="button" data-lang="en">English</button>
+          <button type="button" data-lang="de">Deutsch</button>
+          <button type="button" data-lang="es">Español</button>
         </div>
       </nav>
-      <section class="hero">
+
+      <section class="hero hero-product">
         <p class="eyebrow" data-i18n="home.eyebrow"></p>
         <h1 data-i18n="home.title"></h1>
         <p class="lead" data-i18n="home.lead"></p>
-        <div class="cards">
-          <a class="card" href="privacy.html" data-i18n="home.privacy"></a>
-          <a class="card" href="terms.html" data-i18n="home.terms"></a>
-          <a class="card" href="imprint.html" data-i18n="home.imprint"></a>
-          <a class="card" href="delete-account.html" data-i18n="home.deleteAccount"></a>
+
+        <div class="store-row" role="group" aria-label="Download linu">
+          <a
+            class="store-btn store-play"
+            data-store="play"
+            href="https://play.google.com/store/apps/details?id=app.linu"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <span class="store-btn-icon" aria-hidden="true">▶</span>
+            <span class="store-btn-copy">
+              <span class="store-btn-kicker" data-i18n="home.getOn"></span>
+              <span class="store-btn-name" data-i18n="home.playStore"></span>
+            </span>
+          </a>
+          <a
+            class="store-btn store-ios is-disabled"
+            data-store="ios"
+            href="#"
+            aria-disabled="true"
+          >
+            <span class="store-btn-icon" aria-hidden="true"></span>
+            <span class="store-btn-copy">
+              <span class="store-btn-kicker" data-i18n="home.comingSoon"></span>
+              <span class="store-btn-name" data-i18n="home.appStore"></span>
+            </span>
+          </a>
         </div>
+
+        <ul class="pillars" aria-label="Highlights">
+          <li data-i18n="home.pillarPrivate"></li>
+          <li data-i18n="home.pillarTimeline"></li>
+          <li data-i18n="home.pillarTogether"></li>
+        </ul>
       </section>
-      <footer class="footer">
-        <span>linu</span><span>·</span><span data-i18n="home.footer"></span>
+
+      <footer class="footer footer-landing">
+        <div class="footer-brand">
+          <span class="wordmark wordmark-sm">linu</span>
+          <span data-i18n="home.footer"></span>
+        </div>
+        <div class="footer-links">
+          <a href="privacy.html" data-i18n="home.privacy"></a>
+          <a href="terms.html" data-i18n="home.terms"></a>
+          <a href="imprint.html" data-i18n="home.imprint"></a>
+          <a href="delete-account.html" data-i18n="home.deleteAccount"></a>
+        </div>
       </footer>
     </main>
+    <script src="js/store.js"></script>
+    <script>
+      // Wire hrefs + iOS availability before i18n so kickers resolve correctly.
+      LinuStore.wireLandingButtons();
+    </script>
     <script src="js/site.js"></script>
   </body>
 </html>
