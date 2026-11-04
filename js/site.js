@@ -1,7 +1,7 @@
 /* Static legal site content. Kleingewerbe LinuLab (Inhaber Fabian Schmid). */
 const OPERATOR = {
   legalName: "LinuLab – Fabian Schmid",
-  street: "Schroffenstraße 8a",
+  street: "Schrofenstraße 8a",
   postal: "86163",
   city: "Augsburg",
   country: "Deutschland",
