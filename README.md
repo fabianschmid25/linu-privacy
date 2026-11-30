@@ -42,10 +42,12 @@ https://littlelinu.com/go/youtube/
 Behaviour (`js/store.js`):
 
 - **Android** → Google Play (`app.linu`) with UTM (`utm_source=tiktok|instagram|youtube`, `utm_medium=social`, `utm_campaign=linu_store`)
-- **iOS** → App Store when `IOS_APP_STORE_ID` is set in `js/store.js` (campaign `ct=…`); until then → landing
+- **iOS** → App Store (`IOS_APP_STORE_ID` in `js/store.js`, campaign `ct=…`)
 - **Other / desktop** → `index.html?src=…` with both store buttons (same UTM / campaign params on clicks)
 
-No website analytics cookies — attribution is via store campaign parameters (Play Console / App Store Connect). Set the Apple id in `js/store.js` when iOS is live (keep in sync with the app `IOS_APP_STORE_ID`).
+Landing buttons keep the warm custom shape, with Apple/Play glyphs. On iOS the App Store button is primary (Play quieter); on Android the reverse; desktop both equal.
+
+No website analytics cookies — attribution is via store campaign parameters (Play Console / App Store Connect). Keep `IOS_APP_STORE_ID` in sync with the app (`lib/storePresence.ts`).
 
 Use the privacy URL in Google Play Console and App Store Connect. Use
 `https://littlelinu.com/delete-account.html` as the account-deletion web

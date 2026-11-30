@@ -5,8 +5,9 @@
  */
 (function (global) {
   const PLAY_PACKAGE = "app.linu";
-  /** Digits only. Empty until iOS is live — iOS then falls through to the landing. */
-  const IOS_APP_STORE_ID = "";
+  /** Digits only. App Store Connect Apple-ID (live). */
+  const IOS_APP_STORE_ID = "6836492075";
+  const PLAY_LISTING_PUBLIC = true;
 
   const SOURCES = new Set(["tiktok", "instagram", "youtube"]);
 
@@ -63,7 +64,7 @@
     const src = normalizeSource(source);
     const platform = detectPlatform();
     let target = null;
-    if (platform === "android") target = playStoreUrl(src);
+    if (platform === "android" && PLAY_LISTING_PUBLIC) target = playStoreUrl(src);
     else if (platform === "ios") target = appStoreUrl(src);
     if (!target) {
       target =
@@ -73,6 +74,27 @@
     global.location.replace(target);
   }
 
+  function applyStoreEmphasis(el) {
+    const row = el.querySelector(".store-row");
+    if (!row) return;
+    const play = row.querySelector("[data-store='play']");
+    const ios = row.querySelector("[data-store='ios']");
+    if (!play || !ios) return;
+    const os = detectPlatform();
+    row.setAttribute("data-store-os", os);
+    play.classList.remove("is-primary", "is-secondary");
+    ios.classList.remove("is-primary", "is-secondary");
+    if (os === "ios") {
+      ios.classList.add("is-primary");
+      play.classList.add("is-secondary");
+      if (play.previousElementSibling !== ios) row.insertBefore(ios, play);
+    } else if (os === "android") {
+      play.classList.add("is-primary");
+      ios.classList.add("is-secondary");
+      if (ios.previousElementSibling !== play) row.insertBefore(play, ios);
+    }
+  }
+
   function wireLandingButtons(root) {
     const el = root || global.document;
     if (!el) return;
@@ -80,9 +102,19 @@
     const play = playStoreUrl(src);
     const ios = appStoreUrl(src);
     el.querySelectorAll("[data-store='play']").forEach((node) => {
-      node.setAttribute("href", play);
-      node.classList.remove("is-disabled");
-      node.removeAttribute("aria-disabled");
+      const kicker = node.querySelector(".store-btn-kicker");
+      if (PLAY_LISTING_PUBLIC) {
+        node.setAttribute("href", play);
+        node.classList.remove("is-disabled");
+        node.removeAttribute("aria-disabled");
+        if (kicker) kicker.setAttribute("data-i18n", "home.getOn");
+      } else {
+        node.setAttribute("href", "#");
+        node.classList.add("is-disabled");
+        node.setAttribute("aria-disabled", "true");
+        if (kicker) kicker.setAttribute("data-i18n", "home.comingSoon");
+        node.addEventListener("click", (e) => e.preventDefault());
+      }
     });
     el.querySelectorAll("[data-store='ios']").forEach((node) => {
       const kicker = node.querySelector(".store-btn-kicker");
@@ -99,10 +131,12 @@
         node.addEventListener("click", (e) => e.preventDefault());
       }
     });
+    applyStoreEmphasis(el);
   }
 
   global.LinuStore = {
     PLAY_PACKAGE,
+    PLAY_LISTING_PUBLIC,
     get IOS_APP_STORE_ID() {
       return IOS_APP_STORE_ID;
     },
@@ -112,6 +146,7 @@
     appStoreUrl,
     sourceFromQuery,
     redirectFromSource,
+    applyStoreEmphasis,
     wireLandingButtons,
   };
 })(typeof window !== "undefined" ? window : globalThis);
