@@ -39,6 +39,12 @@ https://littlelinu.com/go/instagram/
 https://littlelinu.com/go/youtube/
 ```
 
+In-app „Linu teilen“ uses one link for every recipient (`utm_medium=app_share`):
+
+```text
+https://littlelinu.com/go/app/
+```
+
 Behaviour (`js/store.js`):
 
 - **Android** → Google Play (`app.linu`) with UTM (`utm_source=tiktok|instagram|youtube`, `utm_medium=social`, `utm_campaign=linu_store`)
