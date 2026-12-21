@@ -45,6 +45,12 @@ In-app „Linu teilen“ uses one link for every recipient (`utm_medium=app_shar
 https://littlelinu.com/go/app/
 ```
 
+Shared invite codes (members → invite) link to their own source (`utm_medium=invite`, App Store `ct=invite`):
+
+```text
+https://littlelinu.com/go/invite/
+```
+
 Behaviour (`js/store.js`):
 
 - **Android** → Google Play (`app.linu`) with UTM (`utm_source=tiktok|instagram|youtube`, `utm_medium=social`, `utm_campaign=linu_store`)

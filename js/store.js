@@ -9,8 +9,8 @@
   const IOS_APP_STORE_ID = "6836492075";
   const PLAY_LISTING_PUBLIC = true;
 
-  /** `app` = in-app „Linu teilen“ (one link for iOS and Android recipients). */
-  const SOURCES = new Set(["tiktok", "instagram", "youtube", "app"]);
+  /** `app` = in-app „Linu teilen“, `invite` = shared invite code (one link for iOS and Android recipients). */
+  const SOURCES = new Set(["tiktok", "instagram", "youtube", "app", "invite"]);
 
   function detectPlatform(ua) {
     const s = String(ua || global.navigator?.userAgent || "");
@@ -32,7 +32,7 @@
     const params = new URLSearchParams({
       id: PLAY_PACKAGE,
       utm_source: src,
-      utm_medium: src === "app" ? "app_share" : "social",
+      utm_medium: src === "app" ? "app_share" : src === "invite" ? "invite" : "social",
       utm_campaign: "linu_store",
     });
     return `https://play.google.com/store/apps/details?${params.toString()}`;
