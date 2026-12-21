@@ -8,7 +8,7 @@ const OPERATOR = {
   contact: "linuteam@yahoo.com",
   privacy: "linuteam@yahoo.com",
   support: "linuteam@yahoo.com",
-  lastUpdated: "12. November 2026",
+  lastUpdated: "21. Dezember 2026",
   supabaseRegion: "eu-central-1 (Frankfurt)",
   /** Cloudflare R2: EU jurisdiction for media objects (videos, photos, thumbs, posters). */
   r2Note: "EU jurisdiction",
@@ -114,6 +114,7 @@ const text = {
           <li><strong>Media and memories</strong> — photos, videos, voice memories you record in the app, captions, timeline entries, story/blog content, and related metadata such as capture date, dimensions or technical file attributes. Playback videos, display images, thumbs and video posters are stored with a dedicated object-storage processor in the European Union (see recipients below); older files, avatars and related derivatives remain with our primary backend storage.</li>
           <li><strong>Metadata inside your files</strong> — photos and videos can contain embedded metadata (for example EXIF: camera model, capture time and, depending on your device and camera settings, the location). linu only reads the capture date and orientation from it and does not store location data in its database. Smaller JPEG photos and videos that need no compression are, however, stored as the original file, so embedded metadata can remain in the file and be visible to members who download it. Larger photos and HEIC/PNG files are re-encoded, which removes it. If you do not want to share locations, turn off location tagging in your camera app or remove it before uploading.</li>
           <li><strong>Interactions</strong> — likes, comments, activity events, push-notification tokens and notification preferences.</li>
+          <li><strong>Media views</strong> — which photos and videos uploaded by others you have viewed (an item counts once it was visible on your screen for about one second or you opened it), with the time of the first view. Only the person who uploaded the item sees this: which members of the Linu profile have viewed it and when. You can switch this off at any time under Settings → Views; your views are then no longer recorded, and uploaders see “Doesn’t share views” for you instead of a time.</li>
           <li><strong>Support requests</strong> — messages you send via “Message our team” in the app, together with your account email address, and optional feedback when you delete your account.</li>
           <li><strong>Technical and security data</strong> — device and app diagnostics needed to operate and secure the service, including crash reports (see recipients below).</li>
           <li><strong>Purchase and plan data</strong> — plan status (for example free or Linu Plus), storage use and quota, and for Google Play purchases the purchase token, product and expiry date. Card or store payment details are processed by Google or Apple; linu never receives them.</li>
@@ -127,6 +128,7 @@ const text = {
           <li>create and authenticate accounts, provide the app, store and display content to authorised members, manage invites and roles, and answer support requests — <strong>Art. 6(1)(b) GDPR</strong> (contract);</li>
           <li>process Linu Plus purchases, verify them with Google Play and provide the purchased storage — <strong>Art. 6(1)(b) GDPR</strong> (contract);</li>
           <li>protect the service, prevent abuse, analyse crashes, fix errors and deliver this website securely — <strong>Art. 6(1)(f) GDPR</strong> (legitimate interests in a secure, stable service);</li>
+          <li>show uploaders which profile members have viewed their photos and videos — <strong>Art. 6(1)(f) GDPR</strong> (legitimate interest in a shared family album where people know their memories have arrived); you can object at any time by switching off “Share my views” under Settings → Views;</li>
           <li>send push notifications if you allow them — <strong>Art. 6(1)(a) GDPR</strong> (consent); you can withdraw consent at any time in the app settings or your device settings;</li>
           <li>comply with legal duties (for example tax rules or official requests) — <strong>Art. 6(1)(c) GDPR</strong>.</li>
         </ul>
@@ -159,6 +161,7 @@ const text = {
           <li>If you leave or delete your account while other members remain on a profile, you are removed as a member and your likes and comments are removed. Media and timeline entries you added to that profile remain for the remaining members and are assigned to the profile owner.</li>
           <li>Owners must transfer ownership before deleting an account if another member still needs the profile.</li>
           <li>Activity events (the activity feed) are deleted after 90 days at the latest.</li>
+          <li>Media views are deleted together with the item or your account. After you leave a profile they are no longer shown to anyone.</li>
           <li>Password-reset codes expire after 10 minutes.</li>
           <li>Push tokens are deleted when they become invalid or when you delete your account.</li>
           <li>Purchase records are deleted with your account; Google keeps its own records under its policies.</li>
@@ -331,9 +334,10 @@ const text = {
         <ul>
           <li><strong>Kontodaten</strong> — E-Mail-Adresse, Anzeigename, Profilbild, Authentifizierungs- und Sicherheitsdaten (z. B. vom Auth-Anbieter verwaltete Passwort-Hashes, Reset-Codes, Sitzungsdaten).</li>
           <li><strong>Linu-Profile und Mitgliedschaften</strong> — Profilnamen und -bilder, Rollen (Owner, Admin, Member, Viewer), Einladungscodes und Zugehörigkeit zu Profilen.</li>
-          <li><strong>Medien und Erinnerungen</strong> — Fotos, Videos, in der App aufgenommene Sprach-Erinnerungen, Texte, Timeline-Einträge, Blog-/Story-Inhalte sowie Metadaten wie Aufnahmedatum, Abmessungen oder technische Dateiattribute. Wiedergabe-Videos, Anzeigebilder, Thumbs und Video-Poster liegen bei einem eigenen Object-Storage-Auftragsverarbeiter in der Europäischen Union (siehe Empfänger unten); ältere Dateien, Avatare und zugehörige Derivate verbleiben beim primären Backend-Speicher.</li>
+          <li><strong>Medien und Erinnerungen</strong> — Fotos, Videos, in der App aufgenommene Sprach-Erinnerungen, Beschriftungen, Texte, Timeline-Einträge, Blog-/Story-Inhalte sowie Metadaten wie Aufnahmedatum, Abmessungen oder technische Dateiattribute. Wiedergabe-Videos, Anzeigebilder, Thumbs und Video-Poster liegen bei einem eigenen Object-Storage-Auftragsverarbeiter in der Europäischen Union (siehe Empfänger unten); ältere Dateien, Avatare und zugehörige Derivate verbleiben beim primären Backend-Speicher.</li>
           <li><strong>Metadaten in deinen Dateien</strong> — Fotos und Videos können eingebettete Metadaten enthalten (z. B. EXIF: Kameramodell, Aufnahmezeit und, je nach Gerät und Kamera-Einstellung, den Aufnahmeort). linu liest daraus nur Aufnahmedatum und Ausrichtung und speichert keine Standortdaten in der Datenbank. Kleinere JPEG-Fotos und Videos, die keine Komprimierung brauchen, werden allerdings als Originaldatei gespeichert; eingebettete Metadaten können dann in der Datei erhalten bleiben und für Mitglieder sichtbar sein, die die Datei herunterladen. Größere Fotos sowie HEIC-/PNG-Dateien werden neu kodiert, wodurch diese Metadaten entfernt werden. Wenn du keine Orte teilen möchtest, deaktiviere die Standortspeicherung in deiner Kamera-App oder entferne sie vor dem Hochladen.</li>
           <li><strong>Interaktionen</strong> — Likes, Kommentare, Aktivitätsereignisse sowie Push-Token und Benachrichtigungseinstellungen.</li>
+          <li><strong>Ansichten von Medien</strong> — welche von anderen hochgeladenen Fotos und Videos du angesehen hast (ein Medium zählt, sobald es etwa eine Sekunde auf deinem Bildschirm sichtbar war oder du es geöffnet hast), mit dem Zeitpunkt der ersten Ansicht. Das sieht nur die Person, die das Medium hochgeladen hat: welche Mitglieder des Linu-Profils es angesehen haben und wann. Du kannst das jederzeit unter Einstellungen → Ansichten ausschalten; deine Ansichten werden dann nicht mehr erfasst, und Uploader sehen bei dir statt eines Zeitpunkts „Teilt keine Ansichten“.</li>
           <li><strong>Support-Anfragen</strong> — Nachrichten, die du in der App über „Nachricht an unser Team“ sendest, zusammen mit der E-Mail-Adresse deines Kontos, sowie optionales Feedback bei der Kontolöschung.</li>
           <li><strong>Technische und Sicherheitsdaten</strong> — Diagnosedaten zum Betrieb und zur Absicherung des Dienstes, einschließlich Absturzberichten (siehe Empfänger unten).</li>
           <li><strong>Kauf- und Plandaten</strong> — Planstatus (z. B. Free oder Linu Plus), Speicherverbrauch und Quota sowie bei Käufen über Google Play das Kauf-Token, das Produkt und das Ablaufdatum. Karten- bzw. Store-Zahlungsdaten verarbeiten Google oder Apple; linu erhält sie nicht.</li>
@@ -347,6 +351,7 @@ const text = {
           <li>Konten anzulegen und zu authentifizieren, den Dienst bereitzustellen, Inhalte für berechtigte Mitglieder zu speichern und anzuzeigen, Einladungen und Rollen zu verwalten und Support-Anfragen zu beantworten — <strong>Art. 6 Abs. 1 lit. b DSGVO</strong> (Vertrag);</li>
           <li>Käufe von Linu Plus abzuwickeln, sie bei Google Play zu prüfen und den gekauften Speicher bereitzustellen — <strong>Art. 6 Abs. 1 lit. b DSGVO</strong> (Vertrag);</li>
           <li>den Dienst zu schützen, Missbrauch zu verhindern, Abstürze auszuwerten, Fehler zu beheben und diese Website sicher auszuliefern — <strong>Art. 6 Abs. 1 lit. f DSGVO</strong> (berechtigtes Interesse an einem sicheren, stabilen Dienst);</li>
+          <li>Uploadern anzuzeigen, welche Profil-Mitglieder ihre Fotos und Videos angesehen haben — <strong>Art. 6 Abs. 1 lit. f DSGVO</strong> (berechtigtes Interesse an einem gemeinsamen Familienalbum, in dem man weiß, dass Erinnerungen angekommen sind); du kannst jederzeit widersprechen, indem du unter Einstellungen → Ansichten „Meine Ansichten teilen“ ausschaltest;</li>
           <li>Push-Benachrichtigungen zu senden, wenn du sie erlaubst — <strong>Art. 6 Abs. 1 lit. a DSGVO</strong> (Einwilligung); du kannst sie jederzeit in den App- oder Geräteeinstellungen widerrufen;</li>
           <li>gesetzliche Pflichten zu erfüllen (z. B. steuerliche Vorgaben oder behördliche Anfragen) — <strong>Art. 6 Abs. 1 lit. c DSGVO</strong>.</li>
         </ul>
@@ -379,6 +384,7 @@ const text = {
           <li>Verlässt du ein Profil oder löschst du dein Konto, während andere Mitglieder bleiben, wirst du als Mitglied entfernt; deine Likes und Kommentare werden gelöscht. Medien und Timeline-Einträge, die du dem Profil hinzugefügt hast, bleiben für die übrigen Mitglieder erhalten und werden dem Profil-Owner zugeordnet.</li>
           <li>Owner müssen vor der Kontolöschung den Besitz übertragen, wenn ein anderes Mitglied das Profil weiter braucht.</li>
           <li>Aktivitätsereignisse (Aktivitäts-Feed) werden spätestens nach 90 Tagen gelöscht.</li>
+          <li>Ansichten von Medien werden mit dem Medium oder deinem Konto gelöscht. Verlässt du ein Profil, werden sie niemandem mehr angezeigt.</li>
           <li>Codes zum Zurücksetzen des Passworts verfallen nach 10 Minuten.</li>
           <li>Push-Token werden gelöscht, sobald sie ungültig werden oder du dein Konto löschst.</li>
           <li>Kaufdaten werden mit deinem Konto gelöscht; Google speichert eigene Unterlagen nach seinen Richtlinien.</li>
@@ -551,9 +557,10 @@ const text = {
         <ul>
           <li><strong>Datos de cuenta</strong> — correo, nombre visible, avatar, autenticación y seguridad (p. ej. hashes de contraseña gestionados por el proveedor de autenticación, códigos de restablecimiento, sesión).</li>
           <li><strong>Perfiles Linu y membresías</strong> — nombres y avatares de perfil, roles (owner, admin, member, viewer), códigos de invitación y pertenencia a perfiles.</li>
-          <li><strong>Medios y recuerdos</strong> — fotos, vídeos, recuerdos de voz grabados en la app, textos, entradas de la timeline, contenido tipo blog/story y metadatos como fecha de captura, dimensiones o atributos técnicos. Los vídeos de reproducción, las imágenes de visualización, miniaturas y pósteres de vídeo se almacenan con un encargado específico de object storage en la Unión Europea (véanse los destinatarios más abajo); archivos antiguos, avatares y derivados relacionados permanecen en el almacenamiento principal del backend.</li>
+          <li><strong>Medios y recuerdos</strong> — fotos, vídeos, recuerdos de voz grabados en la app, pies de foto, textos, entradas de la timeline, contenido tipo blog/story y metadatos como fecha de captura, dimensiones o atributos técnicos. Los vídeos de reproducción, las imágenes de visualización, miniaturas y pósteres de vídeo se almacenan con un encargado específico de object storage en la Unión Europea (véanse los destinatarios más abajo); archivos antiguos, avatares y derivados relacionados permanecen en el almacenamiento principal del backend.</li>
           <li><strong>Metadatos dentro de tus archivos</strong> — las fotos y vídeos pueden contener metadatos incrustados (p. ej. EXIF: modelo de cámara, hora de captura y, según el dispositivo y los ajustes de la cámara, la ubicación). linu solo lee la fecha de captura y la orientación y no guarda datos de ubicación en su base de datos. Sin embargo, las fotos JPEG más pequeñas y los vídeos que no necesitan compresión se guardan como archivo original, por lo que los metadatos incrustados pueden permanecer en el archivo y ser visibles para los miembros que lo descarguen. Las fotos más grandes y los archivos HEIC/PNG se recodifican, lo que elimina esos metadatos. Si no quieres compartir ubicaciones, desactiva el etiquetado de ubicación en la app de cámara o elimínalo antes de subir.</li>
           <li><strong>Interacciones</strong> — Me gusta, comentarios, eventos de actividad, tokens push y preferencias de notificación.</li>
+          <li><strong>Vistas de medios</strong> — qué fotos y vídeos subidos por otras personas has visto (un elemento cuenta cuando ha estado visible en tu pantalla durante aproximadamente un segundo o lo has abierto), con la fecha de la primera vista. Solo lo ve quien subió el elemento: qué miembros del perfil de Linu lo han visto y cuándo. Puedes desactivarlo en cualquier momento en Ajustes → Vistas; a partir de entonces tus vistas no se registran y quienes suben contenido ven «No comparte vistas» en lugar de una fecha.</li>
           <li><strong>Solicitudes de soporte</strong> — mensajes que envías en la app mediante «Mensaje a nuestro equipo», junto con el correo de tu cuenta, y el comentario opcional al borrar la cuenta.</li>
           <li><strong>Datos técnicos y de seguridad</strong> — diagnósticos necesarios para operar y proteger el servicio, incluidos informes de fallos (véanse los destinatarios más abajo).</li>
           <li><strong>Datos de compra y plan</strong> — estado del plan (p. ej. gratis o Linu Plus), uso de almacenamiento y cuota y, en compras por Google Play, el token de compra, el producto y la fecha de vencimiento. Los datos de tarjeta o de pago los tratan Google o Apple; linu no los recibe.</li>
@@ -567,6 +574,7 @@ const text = {
           <li>crear y autenticar cuentas, prestar el servicio, guardar y mostrar contenido a miembros autorizados, gestionar invitaciones y roles y responder a solicitudes de soporte — <strong>art. 6.1.b RGPD</strong> (contrato);</li>
           <li>tramitar las compras de Linu Plus, verificarlas con Google Play y facilitar el almacenamiento contratado — <strong>art. 6.1.b RGPD</strong> (contrato);</li>
           <li>proteger el servicio, prevenir abusos, analizar fallos, corregir errores y servir este sitio de forma segura — <strong>art. 6.1.f RGPD</strong> (interés legítimo en un servicio seguro y estable);</li>
+          <li>mostrar a quien sube contenido qué miembros del perfil han visto sus fotos y vídeos — <strong>art. 6.1.f RGPD</strong> (interés legítimo en un álbum familiar compartido en el que se sabe que los recuerdos han llegado); puedes oponerte en cualquier momento desactivando «Compartir mis vistas» en Ajustes → Vistas;</li>
           <li>enviar notificaciones push si las permites — <strong>art. 6.1.a RGPD</strong> (consentimiento); puedes retirarlo en cualquier momento en los ajustes de la app o del dispositivo;</li>
           <li>cumplir obligaciones legales (p. ej. normas fiscales o requerimientos oficiales) — <strong>art. 6.1.c RGPD</strong>.</li>
         </ul>
@@ -599,6 +607,7 @@ const text = {
           <li>Si abandonas un perfil o borras la cuenta mientras quedan otros miembros, se te retira como miembro y se borran tus Me gusta y comentarios. Los medios y entradas de la timeline que añadiste a ese perfil permanecen para los demás miembros y se asignan al propietario del perfil.</li>
           <li>Los owners deben transferir la propiedad antes de borrar la cuenta si otro miembro necesita el perfil.</li>
           <li>Los eventos de actividad (feed de actividad) se borran como máximo a los 90 días.</li>
+          <li>Las vistas de medios se borran junto con el elemento o tu cuenta. Si abandonas un perfil, dejan de mostrarse a nadie.</li>
           <li>Los códigos para restablecer la contraseña caducan a los 10 minutos.</li>
           <li>Los tokens push se borran cuando dejan de ser válidos o cuando borras tu cuenta.</li>
           <li>Los datos de compra se borran con tu cuenta; Google conserva sus propios registros según sus políticas.</li>
