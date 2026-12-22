@@ -8,7 +8,7 @@ const OPERATOR = {
   contact: "linuteam@yahoo.com",
   privacy: "linuteam@yahoo.com",
   support: "linuteam@yahoo.com",
-  lastUpdated: "21. Dezember 2026",
+  lastUpdated: "22. Dezember 2026",
   supabaseRegion: "eu-central-1 (Frankfurt)",
   /** Cloudflare R2: EU jurisdiction for media objects (videos, photos, thumbs, posters). */
   r2Note: "EU jurisdiction",
@@ -135,7 +135,7 @@ const text = {
         <p>We do <strong>not</strong> sell personal data, do not use family media for advertising, and do not analyse your photos or videos to train marketing models or build public recommendation feeds.</p>`,
       children: "Children and Linu profiles",
       childrenBody:
-        "Accounts are intended for people aged <strong>16 or older</strong>. A Linu profile may describe a younger child as the subject of memories, but that profile is not a login account. People under 16 should not create their own account. Only upload content if you have the necessary rights and permissions — especially for identifiable children and other people.",
+        "Accounts are intended for people aged <strong>13 or older</strong>. Anyone under 16 needs the consent of a parent or legal guardian to create and use an account. A Linu profile may describe a younger child as the subject of memories, but that profile is not a login account. Children under 13 must not create their own account. If we learn that an account was created without the required age or consent, we may delete it; parents and guardians can contact us at any time. Only upload content if you have the necessary rights and permissions — especially for identifiable children and other people.",
       sharing: "Who receives data",
       sharingBody: `
         <p>Content is shared only with members you (or other authorised roles) invite into the relevant Linu profile. To run linu we use the following processors, bound by data-processing agreements (Art. 28 GDPR) and acting only on our instructions:</p>
@@ -194,7 +194,7 @@ const text = {
       intro: `These terms govern use of linu between you and ${OPERATOR.legalName}. They become part of the contract when you register.`,
       eligibility: "Eligibility and accounts",
       eligibilityBody:
-        "You must be at least <strong>16 years old</strong> and provide accurate registration information. Keep your password confidential and tell us if you suspect unauthorised access. You are responsible for activity under your account, including invites you send and roles you assign.",
+        "You must be at least <strong>13 years old</strong> and provide accurate registration information. If you are under 16, you may only create and use an account with the consent of a parent or legal guardian, who agrees to these terms on your behalf. Keep your password confidential and tell us if you suspect unauthorised access. You are responsible for activity under your account, including invites you send and roles you assign.",
       service: "The service",
       serviceBody:
         "linu provides private spaces (Linu profiles) for storing and sharing photos, videos, audio memories and timeline entries with authorised members. Technical storage may use specialised processors (for example database/auth/media backends and object storage for videos, photos, thumbs and posters) under contracts and only to run the service. There is no public social feed and no advertising based on your family media. linu is not a professional archive, emergency service or guaranteed backup product — keep independent copies of content that matters to you.",
@@ -358,7 +358,7 @@ const text = {
         <p>Wir verkaufen keine personenbezogenen Daten, nutzen Familienmedien nicht für Werbung und analysieren deine Fotos oder Videos nicht, um Marketingmodelle zu trainieren oder öffentliche Empfehlungs-Feeds aufzubauen.</p>`,
       children: "Kinder und Linu-Profile",
       childrenBody:
-        "Konten sind für Personen ab <strong>16 Jahren</strong> vorgesehen. Ein Linu-Profil kann ein jüngeres Kind als Motiv der Erinnerungen beschreiben, ist aber kein Login-Konto. Personen unter 16 sollen kein eigenes Konto anlegen. Lade Inhalte nur hoch, wenn du die nötigen Rechte und Einwilligungen hast — besonders bei erkennbaren Kindern und anderen Personen.",
+        "Konten sind für Personen ab <strong>13 Jahren</strong> vorgesehen. Wer unter 16 ist, braucht für das Anlegen und Nutzen eines Kontos die Zustimmung der Eltern oder Erziehungsberechtigten. Ein Linu-Profil kann ein jüngeres Kind als Motiv der Erinnerungen beschreiben, ist aber kein Login-Konto. Kinder unter 13 dürfen kein eigenes Konto anlegen. Erfahren wir, dass ein Konto ohne das nötige Alter oder ohne Zustimmung angelegt wurde, können wir es löschen; Eltern und Erziehungsberechtigte können sich jederzeit an uns wenden. Lade Inhalte nur hoch, wenn du die nötigen Rechte und Einwilligungen hast — besonders bei erkennbaren Kindern und anderen Personen.",
       sharing: "Empfänger",
       sharingBody: `
         <p>Inhalte werden nur mit Mitgliedern geteilt, die du (oder andere berechtigte Rollen) in das jeweilige Linu-Profil einlädst. Für den Betrieb nutzen wir folgende Auftragsverarbeiter, die per Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO) gebunden sind und nur nach unserer Weisung handeln:</p>
@@ -417,7 +417,7 @@ const text = {
       intro: `Diese Bedingungen gelten zwischen dir und ${OPERATOR.legalName}. Sie werden mit der Registrierung Vertragsbestandteil.`,
       eligibility: "Voraussetzungen und Konto",
       eligibilityBody:
-        "Du musst mindestens <strong>16 Jahre</strong> alt sein und richtige Registrierungsangaben machen. Schütze dein Passwort und melde vermuteten unbefugten Zugriff. Du bist für Aktivitäten über dein Konto verantwortlich, einschließlich versendeter Einladungen und vergebener Rollen.",
+        "Du musst mindestens <strong>13 Jahre</strong> alt sein und richtige Registrierungsangaben machen. Bist du unter 16, darfst du ein Konto nur mit Zustimmung deiner Eltern oder Erziehungsberechtigten anlegen und nutzen, die diesen Bedingungen für dich zustimmen. Schütze dein Passwort und melde vermuteten unbefugten Zugriff. Du bist für Aktivitäten über dein Konto verantwortlich, einschließlich versendeter Einladungen und vergebener Rollen.",
       service: "Der Dienst",
       serviceBody:
         "linu bietet private Räume (Linu-Profile) zum Speichern und Teilen von Fotos, Videos, Audio-Erinnerungen und Timeline-Einträgen mit berechtigten Mitgliedern. Die technische Speicherung kann spezialisierte Auftragsverarbeiter nutzen (z. B. Datenbank-/Auth-/Medien-Backends und Object-Storage für Videos, Fotos, Thumbs und Poster) — vertraglich gebunden und nur zum Betrieb des Dienstes. Es gibt keinen öffentlichen Social-Feed und keine Werbung auf Basis deiner Familienmedien. linu ist kein professionelles Archiv, kein Notfalldienst und keine garantierte Backup-Lösung — sichere wichtige Inhalte zusätzlich selbst.",
@@ -581,7 +581,7 @@ const text = {
         <p>No vendemos datos personales, no usamos medios familiares para publicidad y no analizamos tus fotos o vídeos para entrenar modelos de marketing ni crear feeds públicos de recomendación.</p>`,
       children: "Menores y perfiles Linu",
       childrenBody:
-        "Las cuentas están destinadas a personas de <strong>16 años o más</strong>. Un perfil Linu puede describir a un menor como sujeto de los recuerdos, pero no es una cuenta con acceso propio. Quienes tengan menos de 16 años no deben crear cuenta propia. Sube contenido solo si tienes los derechos y permisos necesarios, especialmente respecto a menores y otras personas identificables.",
+        "Las cuentas están destinadas a personas de <strong>13 años o más</strong>. Quienes tengan menos de 16 años necesitan el consentimiento de su madre, padre o tutor legal para crear y usar una cuenta. Un perfil Linu puede describir a un menor como sujeto de los recuerdos, pero no es una cuenta con acceso propio. Los menores de 13 años no pueden crear una cuenta propia. Si sabemos que una cuenta se creó sin la edad o el consentimiento necesarios, podemos eliminarla; madres, padres y tutores pueden contactarnos en cualquier momento. Sube contenido solo si tienes los derechos y permisos necesarios, especialmente respecto a menores y otras personas identificables.",
       sharing: "Destinatarios",
       sharingBody: `
         <p>El contenido solo se comparte con los miembros invitados al perfil Linu correspondiente. Para operar linu usamos los siguientes encargados del tratamiento, vinculados por contratos de encargo (art. 28 RGPD) y que solo actúan según nuestras instrucciones:</p>
@@ -640,7 +640,7 @@ const text = {
       intro: `Estas condiciones regulan el uso de linu entre tú y ${OPERATOR.legalName}. Forman parte del contrato desde el registro.`,
       eligibility: "Requisitos y cuentas",
       eligibilityBody:
-        "Debes tener al menos <strong>16 años</strong> y facilitar datos de registro exactos. Protege tu contraseña e informa si sospechas un acceso no autorizado. Eres responsable de la actividad de tu cuenta, incluidas las invitaciones que envías y los roles que asignas.",
+        "Debes tener al menos <strong>13 años</strong> y facilitar datos de registro exactos. Si tienes menos de 16 años, solo puedes crear y usar una cuenta con el consentimiento de tu madre, padre o tutor legal, que acepta estas condiciones en tu nombre. Protege tu contraseña e informa si sospechas un acceso no autorizado. Eres responsable de la actividad de tu cuenta, incluidas las invitaciones que envías y los roles que asignas.",
       service: "El servicio",
       serviceBody:
         "linu ofrece espacios privados (perfiles Linu) para guardar y compartir fotos, vídeos, audios y entradas de la timeline con miembros autorizados. El almacenamiento técnico puede usar encargados especializados (p. ej. backends de base de datos/autenticación/medios y object storage para vídeos, fotos, miniaturas y pósteres) bajo contrato y solo para operar el servicio. No hay feed social público ni publicidad basada en tus medios familiares. linu no es un archivo profesional, un servicio de emergencias ni una copia de seguridad garantizada: conserva copias independientes de lo importante.",
